@@ -20,7 +20,7 @@ jobs:
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws-region: eu-north-1
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag $ECR_REPOSITORY:$(date +%s)
+      run: docker build . --file Dockerfile --tag my-image:$(date +%s)
 
     - name: Login to Amazon ECR
       id: login-ecr

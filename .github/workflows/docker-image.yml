@@ -9,13 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    #environment: creds
-    strategy:
-      # Перечисляем нужные окружения
-      matrix:
-        target_env: [creds, envs]
-
-    environment: ${{ matrix.target_env }}
+    environment: creds
 
     steps:
     - uses: actions/checkout@v4

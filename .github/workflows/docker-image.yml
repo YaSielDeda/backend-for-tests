@@ -19,8 +19,10 @@ jobs:
         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws-region: eu-north-1
+    - name: Create tag
+      run: echo "TAG=$(date +%s)" >> $GITHUB_ENV
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag my-image:$(date +%s)
+      run: docker build . --file Dockerfile --tag ${{ vars.ECR_REPOSITORY }}:$TAG
 
     - name: Login to Amazon ECR
       id: login-ecr
@@ -28,10 +30,10 @@ jobs:
 
     - name: Tag image
       run: |
-        docker tag $ECR_REPOSITORY:latest \
-        ${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:latest
+        docker tag  ${{ vars.ECR_REPOSITORY }}:$TAG \
+        ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:$TAG
 
     - name: Push image
       run: |
         docker push \
-        ${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY:latest
+        ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:$TAG
